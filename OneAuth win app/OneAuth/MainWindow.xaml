@@ -1,0 +1,172 @@
+<Window
+    x:Class="OneAuth.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:OneAuth"
+    Title="OneAuth">
+
+    <Grid Background="{ThemeResource AppBackgroundBrush}">
+        <!-- Lock overlay - shown when app is locked -->
+        <Frame x:Name="LockFrame" x:FieldModifier="public" 
+               HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+               Visibility="Visible" Canvas.ZIndex="500"/>
+
+        <!-- Main shell -->
+        <Grid x:Name="MainShell" Visibility="Collapsed">
+
+            <!-- Wrapper grid so overlapping siblings share same space -->
+            <Grid>
+
+                <!-- NavigationView: menu items only, no PaneHeader content -->
+                <NavigationView x:Name="NavView"
+                                IsBackButtonVisible="Collapsed"
+                                IsPaneToggleButtonVisible="False"
+                                IsSettingsVisible="False"
+                                CompactPaneLength="80"
+                                PaneDisplayMode="LeftCompact"
+                                DisplayModeChanged="NavView_DisplayModeChanged"
+                                PaneOpening="NavView_PaneOpening"
+                                PaneClosing="NavView_PaneClosing"
+                                SelectionChanged="NavView_SelectionChanged"
+                                Background="Transparent">
+                    <NavigationView.Resources>
+                        <ResourceDictionary>
+                            <ResourceDictionary.ThemeDictionaries>
+                                <ResourceDictionary x:Key="Default">
+                                    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FF050505"/>
+                                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FF050505"/>
+                                    <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FF050505"/>
+                                    <SolidColorBrush x:Key="NavigationViewPaneBackground" Color="#FF050505"/>
+                                </ResourceDictionary>
+                                <ResourceDictionary x:Key="Light">
+                                    <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#FFF7F7FA"/>
+                                    <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#FFF7F7FA"/>
+                                    <SolidColorBrush x:Key="NavigationViewTopPaneBackground" Color="#FFF7F7FA"/>
+                                    <SolidColorBrush x:Key="NavigationViewPaneBackground" Color="#FFF7F7FA"/>
+                                </ResourceDictionary>
+                            </ResourceDictionary.ThemeDictionaries>
+                        </ResourceDictionary>
+                    </NavigationView.Resources>
+
+                    <NavigationView.MenuItems>
+                        <!-- Spacer item so real items appear below the overlapping logo+toggle -->
+                        <NavigationViewItem IsHitTestVisible="False" Height="160" SelectsOnInvoked="False"/>
+                        <NavigationViewItem x:Name="NavAuth" Tag="auth" Content="Authenticator">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE8D7;" FontFamily="Segoe MDL2 Assets"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                        <NavigationViewItem x:Name="NavPasswords" Tag="passwords" Content="Passwords">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE8D4;" FontFamily="Segoe MDL2 Assets"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                    </NavigationView.MenuItems>
+
+                    <NavigationView.FooterMenuItems>
+                        <NavigationViewItem x:Name="NavSync" Tag="sync" Content="Pair Phone">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE8EA;" FontFamily="Segoe MDL2 Assets"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                        <NavigationViewItem x:Name="NavSettings" Tag="settings" Content="Settings">
+                            <NavigationViewItem.Icon>
+                                <FontIcon Glyph="&#xE713;" FontFamily="Segoe MDL2 Assets"/>
+                            </NavigationViewItem.Icon>
+                        </NavigationViewItem>
+                    </NavigationView.FooterMenuItems>
+
+                    <NavigationView.PaneFooter>
+                        <StackPanel x:Name="AddButtonContainer" Margin="12,0,12,12" Spacing="8">
+                            <Button x:Name="AddButton"
+                                    Click="AddButton_Click"
+                                    HorizontalAlignment="Stretch"
+                                    CornerRadius="20"
+                                    Background="{ThemeResource BrandPrimaryBrush}"
+                                    Foreground="{ThemeResource BrandOnPrimaryBrush}"
+                                    Height="44"
+                                    FontWeight="SemiBold">
+                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                    <FontIcon Glyph="&#xE710;" FontSize="16" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="AddButtonText" Text="Add" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </NavigationView.PaneFooter>
+
+                    <!-- Main content frame -->
+                    <Frame x:Name="ContentFrame" x:FieldModifier="public"/>
+                </NavigationView>
+
+                <!-- =========================================================
+                     Overlapping sidebar header: logo + toggle button.
+                     Canvas.ZIndex > NavigationView so it always sits on top.
+                     Width=80 matches CompactPaneLength so it clips cleanly.
+                     ========================================================= -->
+                <StackPanel HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Canvas.ZIndex="200"
+                            Spacing="0"
+                            Background="Transparent">
+
+                    <!-- Logo row (icon + text side-by-side, text hidden when collapsed) -->
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="10"
+                                Margin="12,12,0,8"
+                                VerticalAlignment="Center">
+                        <!-- Green OneAuth vector logo -->
+                        <Viewbox Width="64" Height="64" VerticalAlignment="Center">
+                            <Canvas Width="960" Height="960">
+                                <Path Fill="{ThemeResource BrandPrimaryBrush}"
+                                      Data="M0 0 C0.79148437 0.24669434 1.58296875 0.49338867 2.3984375 0.74755859 C18.90639038 6.04950166 32.61344405 14.04245622 46 25 C46.7734375 25.63035156 47.546875 26.26070312 48.34375 26.91015625 C71.73069518 46.65413497 86.43047731 77.69676237 89 108 C90.88817962 145.81172249 79.7995219 178.32223236 54.36425781 206.53808594 C48.53766453 212.78175819 42.04565192 217.89655108 34.93359375 222.58984375 C32.87726881 223.86284164 32.87726881 223.86284164 32 226 C31.51939281 232.09775685 32.29461974 237.98367463 33.36669922 243.9720459 C33.58721105 245.25659062 33.58721105 245.25659062 33.81217766 246.56708574 C34.30251619 249.41255285 34.80358514 252.25601974 35.3046875 255.09960938 C35.66001547 257.14843631 36.01467333 259.19737956 36.36871338 261.24642944 C37.3288894 266.79242877 38.29834373 272.33677026 39.26944733 277.8808651 C40.28395026 283.68235364 41.28972282 289.48535509 42.29638672 295.28820801 C44.20285534 306.27025738 46.11688757 317.25097395 48.03377342 328.23120928 C50.6415956 343.17136647 53.23867296 358.11339035 55.83610916 373.05535603 C56.45857419 376.63607212 57.08107834 380.21678141 57.70361328 383.79748535 C57.90530939 384.95763484 58.1070055 386.11778432 58.31481361 387.31308985 C59.51731174 394.2283974 60.72161554 401.14338759 61.92758179 408.05809116 C62.67528607 412.34533835 63.42243072 416.63268299 64.16954803 420.9200325 C64.51755466 422.91601937 64.86586261 424.91195372 65.21448517 426.9078331 C65.68816188 429.61970171 66.16084516 432.33174167 66.63330078 435.04382324 C66.84341199 436.24422123 66.84341199 436.24422123 67.05776787 437.46886969 C68 442.88613456 68 442.88613456 68 444 C0.02 444 -67.96 444 -138 444 C-124.31139168 363.00906746 -124.31139168 363.00906746 -119.93697453 338.23119974 C-119.29377309 334.58207801 -118.65466619 330.93223897 -118.01531982 327.28244019 C-115.8808413 315.1002074 -113.7434889 302.91849187 -111.59472656 290.73876953 C-110.3803992 283.85541719 -109.17151001 276.97113318 -107.9687469 270.08575046 C-107.22206032 265.81286032 -106.46897737 261.54116915 -105.71074533 257.2703135 C-105.1385418 254.0356186 -104.57637713 250.7991773 -104.01269531 247.56298828 C-103.80713013 246.41648804 -103.60156494 245.26998779 -103.38977051 244.08874512 C-102.33498876 237.96957236 -101.60462188 232.21183497 -102 226 C-104.02209374 223.26038912 -106.27353301 221.56050059 -108.94921875 219.49609375 C-136.76170613 197.97512057 -153.24423929 170.24270578 -158.5625 135.3046875 C-160.33496032 120.28721243 -159.70260169 104.66463503 -156 90 C-155.83371094 89.34128906 -155.66742188 88.68257813 -155.49609375 88.00390625 C-147.37924586 57.15988428 -127.05939599 29.08459021 -99.37890625 12.875 C-88.91048988 7.06593658 -78.53591974 2.25005788 -67 -1 C-65.88496094 -1.32097656 -64.76992187 -1.64195313 -63.62109375 -1.97265625 C-43.80998313 -6.64816534 -19.40824507 -6.11273076 0 0 Z">
+                                    <Path.RenderTransform>
+                                        <TranslateTransform X="515" Y="261"/>
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Canvas>
+                        </Viewbox>
+                        <!-- "OneAuth" text - hidden when sidebar is collapsed -->
+                        <TextBlock x:Name="CustomLogoText"
+                                   Text="OneAuth"
+                                   FontSize="26"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextPrimaryBrush}"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+
+                    <!-- Hamburger toggle button - always visible -->
+                    <Button x:Name="CustomToggleButton"
+                            Click="CustomToggleButton_Click"
+                            Width="52" Height="42"
+                            HorizontalAlignment="Left"
+                            Margin="14,4,0,0"
+                            Background="Transparent"
+                            BorderThickness="0">
+                        <FontIcon Glyph="&#xE700;"
+                                  FontFamily="Segoe MDL2 Assets"
+                                  FontSize="18"
+                                  Foreground="{ThemeResource TextPrimaryBrush}"/>
+                    </Button>
+                </StackPanel>
+
+            </Grid>
+        </Grid>
+
+        <!-- Toast notification -->
+        <Border x:Name="ToastBorder"
+                VerticalAlignment="Bottom"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,32"
+                Padding="20,12"
+                CornerRadius="20"
+                Background="{ThemeResource ToastBackgroundBrush}"
+                Visibility="Collapsed"
+                Canvas.ZIndex="400">
+            <TextBlock x:Name="ToastText" 
+                       Foreground="{ThemeResource ToastForegroundBrush}"
+                       FontSize="14"
+                       FontWeight="SemiBold"/>
+        </Border>
+    </Grid>
+</Window>

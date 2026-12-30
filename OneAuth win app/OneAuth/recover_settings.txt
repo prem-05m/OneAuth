@@ -1,0 +1,49 @@
+Created At: 2026-07-12T14:18:11Z
+Completed At: 2026-07-12T14:18:11Z
+File Path: `file:///d:/OneAuth/OneAuth%20win%20app/OneAuth/Pages/SettingsPage.xaml`
+Total Lines: 221
+Total Bytes: 13954
+Showing lines 110 to 150
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+110:                            FontSize="11" FontWeight="SemiBold"
+111:                            Foreground="{ThemeResource BrandPrimaryBrush}" Margin="4,0,0,6"/>
+112: 
+113:                 <Border Background="{ThemeResource CardSurfaceBrush}" Padding="20" CornerRadius="20,20,4,4" BorderBrush="{ThemeResource CardBorderBrush}" BorderThickness="1">
+114:                     <Grid>
+115:                         <Grid.ColumnDefinitions>
+116:                             <ColumnDefinition Width="Auto"/>
+117:                             <ColumnDefinition Width="*"/>
+118:                             <ColumnDefinition Width="Auto"/>
+119:                         </Grid.ColumnDefinitions>
+120:                         <FontIcon Grid.Column="0" Glyph="&#xE898;" FontSize="20"
+121:                                   FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource BrandPrimaryBrush}" Margin="0,0,16,0"/>
+122:                         <TextBlock Grid.Column="1" Text="Create Backup" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+123:                         <Button Grid.Column="2" Content="Export" Style="{StaticResource TonalButtonStyle}" Height="36" Padding="16,0" VerticalAlignment="Center" Click="BackupPointerPressed"/>
+124:                     </Grid>
+125:                 </Border>
+126: 
+127:                 <Border Background="{ThemeResource CardSurfaceBrush}" Padding="20" CornerRadius="4,4,20,20"
+128:                         Margin="0,2,0,0" BorderBrush="{ThemeResource CardBorderBrush}" BorderThickness="1">
+129:                     <Grid>
+130:                         <Grid.ColumnDefinitions>
+131:                             <ColumnDefinition Width="Auto"/>
+132:                             <ColumnDefinition Width="*"/>
+133:                             <ColumnDefinition Width="Auto"/>
+134:                         </Grid.ColumnDefinitions>
+135:                         <FontIcon Grid.Column="0" Glyph="&#xE777;" FontSize="20"
+136:                                   FontFamily="Segoe MDL2 Assets" Foreground="{ThemeResource BrandPrimaryBrush}" Margin="0,0,16,0"/>
+137:                         <TextBlock Grid.Column="1" Text="Restore Backup" FontSize="15" FontWeight="SemiBold" Foreground="{ThemeResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+138:                         <Button Grid.Column="2" Content="Import" Style="{StaticResource TonalButtonStyle}" Height="36" Padding="16,0" VerticalAlignment="Center" Click="RestorePointerPressed"/>
+139:                     </Grid>
+140:                 </Border>
+141:             </StackPanel>
+142: 
+143:             <!-- â”€â”€ Appearance â”€â”€ -->
+144:             <StackPanel Spacing="2">
+145:                 <TextBlock Text="APPEARANCE"
+146:                            FontSize="11" FontWeight="SemiBold"
+147:                            Foreground="{ThemeResource BrandPrimaryBrush}" Margin="4,0,0,6"/>
+148: 
+149:                 <Border Background="{ThemeResource CardSurfaceBrush}" Padding="20" CornerRadius="20" BorderBrush="{ThemeResource CardBorderBrush}" BorderThickness="1">
+150:                     <Grid>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

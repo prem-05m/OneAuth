@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Android / Gradle build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+.kotlin/
+build/
+OneAuth app/app/release/
+OneAuth app/app/build/
+OneAuth app/build/
+local.properties
+
+# Android Studio / IntelliJ
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+
+# Windows / .NET / Visual Studio build outputs
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.binlog
+OneAuth win app/temp/
+OneAuth_Installer.exe
+
+# Logs & crash dumps
+*.log
+hs_err_pid*.log
+build_log.txt
+
+# OS files
+.DS_Store
+Thumbs.db

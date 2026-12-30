@@ -1,0 +1,39 @@
+Created At: 2026-07-12T14:19:39Z
+Completed At: 2026-07-12T14:19:40Z
+File Path: `file:///d:/OneAuth/OneAuth%20win%20app/OneAuth/Pages/AuthPage.xaml.cs`
+Total Lines: 270
+Total Bytes: 9353
+Showing lines 240 to 270
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+240:         }
+241:         await _vm!.UpdateAccountAsync(_editingCardState.Account.Id, provider, account);
+242:         EditTotpOverlay.Visibility = Visibility.Collapsed;
+243:         _editingCardState = null;
+244:         UpdateUI();
+245:     }
+246: 
+247:     private static void CopyToClipboard(string text)
+248:     {
+249:         var dataPackage = new Windows.ApplicationModel.DataTransfer.DataPackage();
+250:         dataPackage.SetText(text);
+251:         Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(dataPackage);
+252:     }
+253: 
+254:     private static async Task AutoClearClipboardAsync(int seconds)
+255:     {
+256:         await Task.Delay(seconds * 1000);
+257:         var dataPackage = new Windows.ApplicationModel.DataTransfer.DataPackage();
+258:         dataPackage.SetText("");
+259:         Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(dataPackage);
+260:     }
+261: 
+262:     private async Task ShowToastAsync(string message)
+263:     {
+264:         if (App.CurrentWindow is MainWindow mw)
+265:             await mw.ShowToastAsync(message);
+266:     }
+267: 
+268:     private async void AddButton_Click(object sender, RoutedEventArgs e) => TriggerAdd();
+269: }
+270: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.

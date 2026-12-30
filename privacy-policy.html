@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — OneAuth</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --border: #232d42;
+      --text: #e6ebf5;
+      --muted: #9aa6bd;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.12);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #111827;
+        --muted: #4b5563;
+        --accent: #2563eb;
+        --accent-soft: rgba(37, 99, 235, 0.08);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    p:last-child,
+    ul:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      margin-top: 12px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">OneAuth • Privacy Policy</span>
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Application: <strong>OneAuth</strong> (<code>com.oneauth.app</code>) &nbsp;|&nbsp;
+        Developer: <strong>Zylapse X Phynex</strong> &nbsp;|&nbsp;
+        Last Updated: <strong>December 28, 2026</strong>
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        OneAuth is a local-first two-factor authentication (2FA / TOTP) application designed to protect your accounts.
+        We respect your privacy and do not collect, sell, rent, or transmit your authentication secrets, codes, or
+        personal information to our servers.
+      </p>
+      <div class="highlight">
+        <strong>Summary:</strong> Your 2FA accounts and secrets are encrypted and stored locally on your device.
+        OneAuth contains <strong>no ads</strong>, <strong>no behavioral analytics</strong>, and <strong>no third-party tracking SDKs</strong>.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Data Storage &amp; Encryption</h2>
+      <ul>
+        <li><strong>Encrypted Local Database:</strong> Your authenticator entries and secrets are stored locally on your device using an encrypted Room/SQLCipher database and encrypted preferences.</li>
+        <li><strong>No Automatic Cloud Backup:</strong> Android cloud backup is disabled (<code>allowBackup="false"</code>) to help prevent unencrypted or unintended copying of sensitive authentication data.</li>
+        <li><strong>User-Controlled Backups:</strong> If you choose to export a <code>.oneauth</code> backup file, that file is created only at your request and shared or stored solely where you direct it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Permissions We Use</h2>
+      <p>OneAuth requests only the permissions required to provide core authenticator functionality:</p>
+      <ul>
+        <li><strong>Camera (<code>CAMERA</code>):</strong> Used only when you scan <code>otpauth://</code> or import QR codes. Camera frames are processed on-device and are never stored or uploaded.</li>
+        <li><strong>Biometric Authentication (<code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code>):</strong> Used only to lock and unlock the app locally via the operating system’s biometric prompt. OneAuth never reads, stores, or transmits your fingerprint or facial data.</li>
+        <li><strong>Photos / Storage (<code>READ_MEDIA_IMAGES</code>, legacy storage permissions):</strong> Used only when you select an image containing a QR code or import/export encrypted <code>.oneauth</code> backup files.</li>
+        <li><strong>Network (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>):</strong> Used for user-initiated sync, transfer, or deep-link features where applicable. OneAuth does not transmit your 2FA secrets to third-party servers.</li>
+        <li><strong>Vibration (<code>VIBRATE</code>):</strong> Used for optional haptic feedback.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Third-Party Services</h2>
+      <p>
+        OneAuth uses <strong>Google ML Kit Barcode Scanning</strong> to scan QR codes directly on your device.
+        We do not integrate advertising networks, crash-reporting trackers, or marketing analytics services.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        Because your data is stored locally on your device, you have full control over it at all times:
+      </p>
+      <ul>
+        <li>You can delete individual accounts directly inside the app.</li>
+        <li>You can permanently remove all stored app data by clearing the app’s storage or uninstalling OneAuth from your device.</li>
+        <li>Any <code>.oneauth</code> backup files you manually exported remain where you saved them until you delete them.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Children’s Privacy</h2>
+      <p>
+        OneAuth does not knowingly collect personal information from children under 13. Since the app operates locally
+        without user registration or server-side accounts, no personal data is collected from users of any age.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Security</h2>
+      <p>
+        We implement industry-standard protections including local database encryption (SQLCipher), Android Keystore-backed
+        security primitives, and optional biometric app locking. Please keep your device protected with a strong lock
+        screen and store exported backup files in a secure location.
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect app improvements or legal requirements.
+        Any updates will be posted on this page with an updated “Last Updated” date.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have any questions or concerns about this Privacy Policy or OneAuth, please open an issue on our GitHub repository:
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Zylapse X Phynex. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>

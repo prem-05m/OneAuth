@@ -1,0 +1,39 @@
+Created At: 2026-07-12T14:16:24Z
+Completed At: 2026-07-12T14:16:24Z
+File Path: `file:///d:/OneAuth/OneAuth%20win%20app/OneAuth/Pages/SettingsPage.xaml.cs`
+Total Lines: 322
+Total Bytes: 13175
+Showing lines 150 to 180
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+150:         try
+151:         {
+152:             // Collect all data
+153:             var totpAccounts = await App.TotpRepository.GetAllAsync();
+154:             var passwords = await App.PasswordRepository.GetAllAsync();
+155: 
+156:             var payload = new
+157:             {
+158:                 version = 1,
+159:                 totpAccounts = totpAccounts.Select(a => new { a.Id, a.ProviderName, a.AccountName, a.Secret, a.Algorithm, a.Digits, a.Period }),
+160:                 passwords = passwords.Select(p => new { p.Id, p.Title, p.ProviderId, p.Username, p.Password, p.Notes, p.WebsiteUrl })
+161:             };
+162: 
+163:             var json = JsonSerializer.Serialize(payload);
+164:             var jsonBytes = System.Text.Encoding.UTF8.GetBytes(json);
+165: 
+166:             byte[] exportBytes;
+167:             if (!string.IsNullOrEmpty(pwBox.Password))
+168:                 exportBytes = App.CryptoManager.EncryptWithPassword(jsonBytes, pwBox.Password.ToCharArray());
+169:             else
+170:                 exportBytes = jsonBytes;
+171: 
+172:             var picker = new FileSavePicker();
+173:             picker.SuggestedStartLocation = Windows.Storage.Pickers.PickerLocationId.DocumentsLibrary;
+174:             picker.FileTypeChoices.Add("OneAuth Backup", new List<string> { ".oabak" });
+175:             picker.SuggestedFileName = $"oneauth_backup_{DateTime.Now:yyyyMMdd_HHmmss}";
+176: 
+177:             var hwnd = WinRT.Interop.WindowNative.GetWindowHandle(App.CurrentWindow);
+178:             WinRT.Interop.InitializeWithWindow.Initialize(picker, hwnd);
+179: 
+180:             var file = await picker.PickSaveFileAsync();
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
